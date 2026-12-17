@@ -11,7 +11,7 @@ const TOOL_LOGOS: Record<string, { src: string; alt: string; wide?: boolean }> =
 
 export function ToolLogoGrid({ tools }: { tools: string[] }) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <div className="flex flex-wrap items-center gap-3.5">
       {tools.map((tool) => {
         const logo = TOOL_LOGOS[tool];
         if (!logo) return null;
@@ -20,22 +20,15 @@ export function ToolLogoGrid({ tools }: { tools: string[] }) {
           <div
             key={tool}
             title={tool}
-            className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 transition hover:border-cyan-400/35 hover:bg-white/[0.06]"
+            className={`group flex h-16 items-center justify-center overflow-hidden rounded-2xl border border-white/15 bg-white p-2.5 shadow-sm transition hover:-translate-y-0.5 hover:border-cyan-400/60 hover:shadow-lg hover:shadow-cyan-500/15 ${
+              logo.wide ? "w-28 px-3.5" : "w-16"
+            }`}
           >
-            <div
-              className={`flex h-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white p-1.5 shadow-sm transition group-hover:scale-105 ${
-                logo.wide ? "w-14" : "w-9"
-              }`}
-            >
-              <img
-                src={logo.src}
-                alt={logo.alt}
-                className="h-full w-full object-contain"
-              />
-            </div>
-            <span className="truncate font-mono text-xs font-medium text-slate-200 group-hover:text-white">
-              {tool}
-            </span>
+            <img
+              src={logo.src}
+              alt={logo.alt}
+              className="h-full w-full object-contain transition group-hover:scale-105"
+            />
           </div>
         );
       })}
