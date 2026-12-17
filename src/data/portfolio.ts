@@ -127,9 +127,7 @@ export const PROFILE = {
     "Claude Code",
     "Canva",
     "CapCut",
-    "SEO",
     "Next.js",
-    "MS Office",
   ],
 };
 
