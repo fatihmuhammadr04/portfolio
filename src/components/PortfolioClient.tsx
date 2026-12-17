@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { Lang, PORTFOLIO_COPY, PROFILE, ServiceItem } from "@/data/portfolio";
 import { Navbar } from "./Navbar";
+import { ToolLogoGrid } from "./ToolLogos";
 
 const ACCENT_STYLES = {
   cyan: {
@@ -127,19 +128,10 @@ export function PortfolioClient() {
 
             {/* Tools Strip */}
             <div className="mt-12 border-t border-white/[0.08] pt-6">
-              <p className="mb-3 font-mono text-xs uppercase tracking-widest text-slate-400">
+              <p className="mb-3.5 font-mono text-xs uppercase tracking-widest text-slate-400">
                 {copy.hero.toolsLabel}
               </p>
-              <div className="flex flex-wrap gap-2">
-                {PROFILE.tools.map((tool) => (
-                  <span
-                    key={tool}
-                    className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 font-mono text-xs text-slate-300"
-                  >
-                    {tool}
-                  </span>
-                ))}
-              </div>
+              <ToolLogoGrid tools={PROFILE.tools} />
             </div>
           </div>
         </section>
